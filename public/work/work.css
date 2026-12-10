@@ -218,3 +218,5 @@ figcaption {
   .gallery.thumbs { grid-template-columns: 1fr; }
   .head { flex-direction: column; text-align: center; }
 }
+
+.cta.try { margin: 0 0 14px; }
