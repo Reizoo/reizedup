@@ -1,0 +1,220 @@
+/* /work: commissions page in the links page's monochrome glass style. */
+.page {
+  position: relative;
+  z-index: 3;
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 28px 18px 40px;
+  display: grid;
+  gap: 16px;
+}
+
+.glass {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(10px) saturate(.6);
+  -webkit-backdrop-filter: blur(10px) saturate(.6);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+
+.head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 34px 26px 24px;
+}
+
+.back {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back:hover { color: var(--fg); }
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 0 30px rgba(255, 255, 255, .15);
+  filter: grayscale(.15);
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-shadow: 0 0 18px rgba(255, 255, 255, .3);
+}
+
+.badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .08);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-shadow: none;
+}
+
+.lead {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #d6d6d6;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.svc { padding: 22px 20px; }
+
+.price {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #fff;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .06);
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin: 12px 0 8px;
+}
+
+.svc p,
+.note,
+.how li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c9c9c9;
+}
+
+.block { padding: 22px 22px 24px; }
+.block h2 { margin-top: 0; }
+.note { margin-bottom: 14px; color: var(--dim); }
+
+.gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.gallery.bots { grid-template-columns: 1fr; }
+.gallery.thumbs { grid-template-columns: repeat(3, 1fr); }
+
+.gallery figure { margin: 0; }
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  filter: grayscale(.05);
+}
+
+figcaption {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.how ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 20px;
+}
+
+.how b { color: var(--fg); }
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .05);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, transform .2s, border-color .2s;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .3);
+  transform: translateY(-2px);
+}
+
+.btn img {
+  width: 18px;
+  height: 18px;
+  filter: invert(1);
+}
+
+.foot {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.foot a { color: var(--muted); text-decoration: none; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 30;
+  transform: translate(-50%, 20px);
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(20, 20, 22, .9);
+  font-family: var(--mono);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 760px) {
+  .services,
+  .gallery.thumbs { grid-template-columns: 1fr; }
+  .head { flex-direction: column; text-align: center; }
+}
