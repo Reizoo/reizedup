@@ -5,3 +5,20 @@ compatibility_date = "2026-09-01"
 [[kv_namespaces]]
 binding = "VIEWS"
 id = "fb6b49459742416e80c2de9afce87331"
+
+# Private stats page /stats (functions/stats/): login sessions, the pushed tracker snapshot, Stripe cache.
+# Secrets: STATS_CODE_HASH, STATS_PUSH_HASH, STRIPE_KEY (set by Freelance/tools/push-stats.mjs --setup).
+[[kv_namespaces]]
+binding = "STATS"
+id = "7a3752ba2a7e4dc9945a5a116f2f83f1"
+
+# Read-only use: AI assistant spend (Freelance/functions/_lib/assistant) and gift voucher sales (Freelance/vouchers).
+[[d1_databases]]
+binding = "ASSISTANT_DB"
+database_name = "yw-assistant"
+database_id = "c73c280e-d68d-4212-8d9e-8d1015d88ab9"
+
+[[d1_databases]]
+binding = "VOUCHERS_DB"
+database_name = "yw-vouchers"
+database_id = "bd703be8-e7d3-4ebc-b756-1671231504cd"

@@ -56,3 +56,16 @@ wrangler.toml         Pages project and the VIEWS KV binding
 npx wrangler pages dev public      # local, with the counter
 npx wrangler pages deploy public --project-name=reizedup --branch=main
 ```
+
+## Private stats page: /stats
+
+`functions/stats/` serves a private dashboard at https://reizedup.cc/stats for the $3,000-by-New-Year goal:
+money since 10 Dec vs $3,000 (fixed £/€ → $ rates), Stripe sales of Reizoo Design by category and product
+(today / 7 days), manual income entries, the outreach funnel, AI assistant API spend vs the $100 credit,
+and gift voucher sales. Nothing from it is linked on the public page; responses are `noindex` and `no-store`.
+
+- Sign-in: a code (only its hash is stored, secret `STATS_CODE_HASH`), 6 tries per IP per hour,
+  then an HttpOnly, Secure, SameSite=Strict cookie for 30 days. The code is in `~/.secrets/reizedup-stats-code`.
+- Data: Stripe read live with `STRIPE_KEY` (cached 5 min in KV `STATS`), D1 `yw-assistant` and `yw-vouchers`
+  read-only, and a tracker snapshot pushed by `Freelance/tools/push-stats.mjs` (secret `STATS_PUSH_HASH`).
+- Setup or key change: `node tools/push-stats.mjs --setup` in the Freelance repo, then redeploy this project.
