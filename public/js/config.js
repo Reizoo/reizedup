@@ -2,7 +2,7 @@ export const ICON_CDN = "https://cdn.jsdelivr.net/npm/simple-icons@13/icons";
 
 export const socials = [
   { title: "Telegram", icon: "telegram", href: "https://t.me/reizedup" },
-  { title: "Discord: god2save", icon: "discord", copy: "god2save" },
+  { title: "Discord: reizedup", icon: "discord", copy: "reizedup" },
   { title: "GitHub", icon: "github", href: "https://github.com/Reizoo" },
   { title: "Steam", icon: "steam", href: "https://steamcommunity.com/id/reizedup" },
   { title: "VK", icon: "vk", href: "https://vk.com/gotmyselfback" },
@@ -13,7 +13,7 @@ export const links = [
   { label: "Channel", hint: "@reizoo", icon: "telegram", href: "https://t.me/reizoo" },
   { label: "Bio", hint: "@userlog_exe", icon: "telegram", href: "https://t.me/userlog_exe" },
   { label: "DM me", hint: "@reizedup", icon: "telegram", href: "https://t.me/reizedup" },
-  { label: "Discord", hint: "god2save · copy", icon: "discord", copy: "god2save" },
+  { label: "Discord", hint: "reizedup · copy", icon: "discord", copy: "reizedup" },
   { label: "GitHub", hint: "Reizoo", icon: "github", href: "https://github.com/Reizoo" },
 ];
 
