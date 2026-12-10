@@ -59,13 +59,17 @@ npx wrangler pages deploy public --project-name=reizedup --branch=main
 
 ## Private stats page: /stats
 
-`functions/stats/` serves a private dashboard at https://reizedup.cc/stats for the $3,000-by-New-Year goal:
-money since 10 Dec vs $3,000 (fixed £/€ → $ rates), Stripe sales of Reizoo Design by category and product
-(today / 7 days), manual income entries, the outreach funnel, AI assistant API spend vs the $100 credit,
-and gift voucher sales. Nothing from it is linked on the public page; responses are `noindex` and `no-store`.
+A private app at https://reizedup.cc/stats (the "🔒 stats" link in the footer of the links page; every
+stats page has "← Назад" back to the links page). Responses are `noindex` and `no-store`.
 
-- Sign-in: a code (only its hash is stored, secret `STATS_CODE_HASH`), 6 tries per IP per hour,
-  then an HttpOnly, Secure, SameSite=Strict cookie for 30 days. The code is in `~/.secrets/reizedup-stats-code`.
-- Data: Stripe read live with `STRIPE_KEY` (cached 5 min in KV `STATS`), D1 `yw-assistant` and `yw-vouchers`
-  read-only, and a tracker snapshot pushed by `Freelance/tools/push-stats.mjs` (secret `STATS_PUSH_HASH`).
-- Setup or key change: `node tools/push-stats.mjs --setup` in the Freelance repo, then redeploy this project.
+- **Sign-in:** "Прислать код" sends a one-time 6-digit code (10 min, single use, 5 wrong tries kill it) and a
+  one-tap login link to Yehor's Telegram through @yorkwebsites_bot (yorkwebsites.uk/api/lead, kind "html",
+  secret `ALERT_KEY`). Only his chat gets codes. Session: HttpOnly, Secure, SameSite=Lax cookie, 30 days.
+- **Tabs:** Главное (money since 10 Dec vs $3,000, days left, today, open tasks), Что сделать (tasks and
+  questions from the main Claude session with quick-answer buttons, a free-text reply and "Сделал"),
+  Продажи (Stripe by product, gift vouchers), Рассылка (funnel per campaign), Расходы (Anthropic credit, Stripe fees).
+- **Tasks:** D1 `reizedup-stats` (`migrations/`). The main session uses `Freelance/tools/ask.mjs`,
+  `answers.mjs` and `watch-answers.mjs` with the key in `~/.secrets/stats-api-key` (secret `STATS_API_HASH`).
+- **Data:** Stripe live with `STRIPE_KEY` (cached 5 min in KV `STATS`), D1 `yw-assistant` and `yw-vouchers`
+  read-only, and the tracker snapshot pushed by `Freelance/tools/push-stats.mjs` (secret `STATS_PUSH_HASH`).
+- **Setup or key change:** `node tools/push-stats.mjs --setup` in the Freelance repo, then redeploy this project.

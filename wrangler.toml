@@ -22,3 +22,10 @@ database_id = "c73c280e-d68d-4212-8d9e-8d1015d88ab9"
 binding = "VOUCHERS_DB"
 database_name = "yw-vouchers"
 database_id = "bd703be8-e7d3-4ebc-b756-1671231504cd"
+
+# Tasks for Yehor on /stats (migrations/).
+[[d1_databases]]
+binding = "DB"
+database_name = "reizedup-stats"
+database_id = "fff07854-1ac7-4e70-b324-8a01e63f3b82"
+migrations_dir = "migrations"

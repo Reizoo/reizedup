@@ -50,12 +50,26 @@ async function stripeSales(env, fresh) {
     if (!j.has_more || !j.data.length) break;
     after = j.data[j.data.length - 1].id;
   }
+  // Stripe fees since the goal start (balance transactions), for the costs tab.
+  let fees = 0, feeCurrency = "gbp";
+  try {
+    let afterTx = "";
+    for (let page = 0; page < 5; page++) {
+      const t = await stripeGet(env, `balance_transactions?limit=100&created[gte]=${since}${afterTx ? `&starting_after=${afterTx}` : ""}`);
+      for (const x of t.data) {
+        fees += (x.fee || 0) / 100;
+        feeCurrency = x.currency || feeCurrency;
+      }
+      if (!t.has_more || !t.data.length) break;
+      afterTx = t.data[t.data.length - 1].id;
+    }
+  } catch {}
   let balance = null;
   try {
     const b = await stripeGet(env, "balance");
     balance = { available: b.available.map((x) => ({ amount: x.amount / 100, currency: x.currency })), pending: b.pending.map((x) => ({ amount: x.amount / 100, currency: x.currency })) };
   } catch {}
-  const out = { rows, balance, fetchedAt: Date.now() };
+  const out = { rows, balance, fees, feeCurrency, fetchedAt: Date.now() };
   await env.STATS.put("stripe-cache", JSON.stringify(out), { expirationTtl: STRIPE_CACHE_SECONDS });
   return out;
 }
@@ -138,7 +152,7 @@ export async function buildData(env, { fresh = false } = {}) {
     rates: RATES,
     today,
     totals: { todayUsd: sales.todayUsd + manual.todayUsd, weekUsd: sales.weekUsd + manual.weekUsd },
-    stripe: stripe.error ? { error: stripe.error } : { ...sales, balance: stripe.balance, fetchedAt: stripe.fetchedAt },
+    stripe: stripe.error ? { error: stripe.error } : { ...sales, balance: stripe.balance, fetchedAt: stripe.fetchedAt, feesUsd: toUsd(stripe.fees || 0, stripe.feeCurrency), fees: stripe.fees || 0, feeCurrency: stripe.feeCurrency },
     manual: { ...manual, before: snapshot.income ? { total: snapshot.income.total, asOf: snapshot.income.asOf, byClient: snapshot.income.byClient } : null },
     funnel: snapshot.funnel || null,
     snapshotAt: snapshot.generatedAt || null,

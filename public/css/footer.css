@@ -19,6 +19,18 @@
   cursor: pointer;
 }
 
+.footer .stats-link {
+  color: var(--dim);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.footer .stats-link:hover {
+  color: #fff;
+}
+
 .footer button:hover {
   color: #ddd;
 }
