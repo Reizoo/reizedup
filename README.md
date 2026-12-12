@@ -69,7 +69,7 @@ stats page has "← Назад" back to the links page). Responses are `noindex`
   questions from the main Claude session with quick-answer buttons, a free-text reply and "Сделал"),
   Продажи (Stripe by product, gift vouchers), Рассылка (funnel per campaign), Расходы (Anthropic credit, Stripe fees).
 - **Tasks:** D1 `reizedup-stats` (`migrations/`). The main session uses `Freelance/tools/ask.mjs`,
-  `answers.mjs` and `watch-answers.mjs` with the key in `~/.secrets/stats-api-key` (secret `STATS_API_HASH`).
+  `answers.mjs` and `watch-answers.mjs` with the key read from the encrypted secret store via the Freelance secret helper (alias `stats-api-key`; Cloudflare secret `STATS_API_HASH`).
 - **Data:** Stripe live with `STRIPE_KEY` (cached 5 min in KV `STATS`), D1 `yw-assistant` and `yw-vouchers`
   read-only, and the tracker snapshot pushed by `Freelance/tools/push-stats.mjs` (secret `STATS_PUSH_HASH`).
 - **Setup or key change:** `node tools/push-stats.mjs --setup` in the Freelance repo, then redeploy this project.
