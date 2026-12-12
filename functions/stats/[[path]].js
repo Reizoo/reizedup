@@ -10,7 +10,7 @@
 // Signed in:
 //   GET  /stats                the app (tabs)          GET  /stats/data     stats JSON
 //   GET  /stats/tasks          tasks JSON              POST /stats/tasks/<id>  {answer, done?}
-// For the main session (Authorization: Bearer <~/.secrets/stats-api-key>):
+// For the main session (Authorization: Bearer <key>; the key comes from the encrypted secret store via the Freelance secret helper, alias stats-api-key):
 //   POST /stats/api/tasks      {title, body, options[], kind}   -> {id}, pings Yehor in Telegram
 //   GET  /stats/api/tasks?status=open|answered|all
 //   GET  /stats/api/answers    answered, not yet read           POST /stats/api/answers/read {ids}
