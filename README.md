@@ -91,7 +91,7 @@ A private app at https://reizedup.cc/stats (the "🔒 stats" link in the footer 
 stats page has "← Назад" back to it). Responses are `noindex` and `no-store`.
 
 - **Sign-in:** "Прислать код" sends a one-time 6-digit code (10 min, single use, 5 wrong tries kill it) and a
-  one-tap login link to Yehor's Telegram through @yorkwebsites_bot (yorkwebsites.uk/api/lead, kind "html",
+  one-tap login link to the owner's Telegram through the bot (address in `functions/stats/[[path]].js`,
   secret `ALERT_KEY`). Only his chat gets codes. Session: HttpOnly, Secure, SameSite=Lax cookie, 30 days.
 - **Tabs:** Главное (money since 10 Dec vs $3,000, days left, today, open tasks), Что сделать (tasks and
   questions from the main Claude session with quick-answer buttons, a free-text reply and "Сделал"),

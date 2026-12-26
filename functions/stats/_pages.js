@@ -37,7 +37,7 @@ export const LOGIN_HTML = `${HEAD("stats")}
 <div>${BACK}</div>
 <div class="card" style="display:grid;gap:14px">
   <h1>reizedup / stats</h1>
-  <p class="dim" style="font-size:14px;line-height:1.5">Код для входа придёт в Telegram от @yorkwebsites_bot. Там же будет кнопка, чтобы войти одним нажатием.</p>
+  <p class="dim" style="font-size:14px;line-height:1.5">Код для входа придёт в Telegram. Там же будет кнопка, чтобы войти одним нажатием.</p>
   <button class="btn" id="send">Прислать код</button>
   <form id="f" style="display:grid;gap:10px">
     <input id="c" class="field mono" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 цифр" aria-label="Код из Telegram" style="font-size:20px;letter-spacing:.3em;text-align:center">

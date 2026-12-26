@@ -1,9 +1,9 @@
-// /stats: Yehor's private page: tasks and quick answers for the main Claude session, plus the
+// /stats: a private page: tasks and quick answers for the main Claude session, plus the
 // $3,000-by-New-Year stats.
 //
 // Sign-in (cookie, 30 days):
 //   POST /stats/send-code      sends a one-time 6-digit code (10 min, max 5 tries) and a one-tap link to
-//                              Yehor's Telegram through @yorkwebsites_bot (yorkwebsites.uk/api/lead kind "html")
+//                              the owner's Telegram through the bot
 //   POST /stats/login          {code}
 //   GET  /stats/l/<token>      one-tap link: a page with a "Войти" button (POST), so a link preview can't use it up
 //   POST /stats/logout
@@ -11,7 +11,7 @@
 //   GET  /stats                the app (tabs)          GET  /stats/data     stats JSON
 //   GET  /stats/tasks          tasks JSON              POST /stats/tasks/<id>  {answer, done?}
 // For the main session (Authorization: Bearer <key>; the key comes from the encrypted secret store via the Freelance secret helper, alias stats-api-key):
-//   POST /stats/api/tasks      {title, body, options[], kind}   -> {id}, pings Yehor in Telegram
+//   POST /stats/api/tasks      {title, body, options[], kind}   -> {id}, pings the owner in Telegram
 //   GET  /stats/api/tasks?status=open|answered|all
 //   GET  /stats/api/answers    answered, not yet read           POST /stats/api/answers/read {ids}
 //   POST /stats/api/tasks/<id>/cancel
@@ -75,7 +75,7 @@ async function newSession(env) {
   return `${COOKIE}=${token}; Path=/stats; Max-Age=${SESSION_TTL}; HttpOnly; Secure; SameSite=Lax`;
 }
 
-// Telegram through @yorkwebsites_bot: the bot token stays in the york-websites project.
+// Telegram through the bot: its token stays in another project.
 async function telegram(env, htmlText, button) {
   if (!env.ALERT_KEY) return false;
   const res = await fetch("https://yorkwebsites.uk/api/lead", {

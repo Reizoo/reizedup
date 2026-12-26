@@ -94,7 +94,7 @@ async function voucherSales(env) {
     shopsTotal: shops.results.length,
     sold: list.length,
     valueGbp: list.reduce((s, v) => s + v.amount / 100, 0),
-    note: "Voucher money goes to each shop's own Stripe; only the £49 setup fee is Yehor's (it shows under Stripe or manual income).",
+    note: "Voucher money goes to each shop's own Stripe; only the £49 setup fee is ours (it shows under Stripe or manual income).",
   };
 }
 
