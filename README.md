@@ -57,6 +57,10 @@ npx wrangler pages dev public      # local, with the counter
 npx wrangler pages deploy public --project-name=reizedup --branch=main
 ```
 
+Cloudflare tells browsers to keep JS and CSS for 4 hours (a setting of the zone; `_headers` does not override it).
+So after changing `public/js/config.js`, raise `?v=` in the import map in `public/index.html`; for a CSS file, add or
+raise `?v=` on its link there. Otherwise people who were on the site lately keep seeing the old version.
+
 ## Private stats page: /stats
 
 A private app at https://reizedup.cc/stats (the "🔒 stats" link in the footer of the links page; every
