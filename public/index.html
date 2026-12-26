@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+  <title>reizoo</title>
+  <meta name="description" content="reizoo: links">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://reizedup.cc/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reizedup.cc/">
+  <meta property="og:title" content="reizoo">
+  <meta property="og:description" content="links">
+  <meta property="og:image" content="https://reizedup.cc/media/room.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/media/avatar.webp">
+  <script>
+    // No 3D in this browser, or the room's script never comes: the plain page by itself instead of a black screen.
+    // After the script has started, src/main.js and src/load.js watch the rest.
+    window.toPlain = function () { if (!window.leaving) { window.leaving = true; location.replace("/plain/"); } };
+    if (!window.WebGL2RenderingContext) toPlain();
+    addEventListener("error", function (e) {
+      var t = e.target || {}, from = t.tagName === "SCRIPT" ? t.src : t.rel === "stylesheet" ? t.href : window.roomSeen ? "" : e.filename;
+      if (/\/room\//.test(from || "")) toPlain();
+    }, true);
+    setTimeout(function () { if (!window.roomSeen) toPlain(); }, 25000);
+  </script>
+  <link rel="preload" href="/room/reizoo-pixel-B3bgYCum.ttf" as="font" type="font/ttf" crossorigin>
+  <script type="module" crossorigin src="/room/index-CDE1NkRW.js"></script>
+  <link rel="stylesheet" crossorigin href="/room/index-CLTS9dOL.css">
+</head>
+<body data-look="1" data-mode="view">
+  <canvas id="room" aria-hidden="true"></canvas>
+  <picture id="poster"><source media="(max-aspect-ratio: 9/10)" srcset="/room/poster-tall-Dxnc31lM.webp"><img src="/room/poster-wide-Zdk9RwIE.webp" alt="" fetchpriority="high"></picture>
+  <canvas id="glass" hidden aria-hidden="true"></canvas>
+  <input id="keys" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" tabindex="-1" aria-hidden="true">
+
+  <main id="ui">
+    <header class="who"><h1 id="name"></h1></header>
+    <nav id="tags" aria-label="Things in the room"></nav>
+    <div id="dot"></div>
+    <p id="use"></p>
+    <p id="say" role="status"></p>
+    <div id="stick"><i></i></div>
+    <button id="rise" type="button">up</button>
+    <section id="panel" aria-live="polite" hidden></section>
+    <section id="all" aria-label="All links" hidden></section>
+    <p id="hint"></p>
+    <div id="bar"></div>
+  </main>
+
+  <button id="enter" type="button"><span>loading</span></button>
+  <a id="skip" href="/plain/">just the links</a>
+  <div id="toast" role="status"></div>
+
+  <noscript>
+    <style>html,body{overflow:auto}#room,#poster,#ui,#enter,#skip{display:none}</style>
+    <section id="plain"><h1>reizoo</h1><ul><li><a href="https://t.me/reizoo">Channel: @reizoo</a></li><li><a href="https://t.me/userlog_exe">Bio: @userlog_exe</a></li><li><a href="https://t.me/reizedup">DM me: @reizedup</a></li><li><a href="https://www.tiktok.com/@reizedup.kyc">TikTok: @reizedup.kyc</a></li><li><a href="https://github.com/Reizoo">GitHub: Reizoo</a></li><li><a href="https://steamcommunity.com/id/reizedup">Steam: reizedup</a></li><li><a href="https://vk.com/gotmyselfback">VK: gotmyselfback</a></li><li>Discord: reizedup</li><li><a href="/plain/">Plain version: reizedup.cc/plain</a></li></ul></section>
+  </noscript>
+</body>
+</html>

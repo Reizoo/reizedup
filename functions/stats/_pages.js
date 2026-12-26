@@ -30,7 +30,7 @@ button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style></head>`;
 
-const BACK = `<a class="ghost" href="/">← Назад</a>`;
+const BACK = `<a class="ghost" href="/plain/">← Назад</a>`;
 
 export const LOGIN_HTML = `${HEAD("stats")}
 <body><main style="min-height:85dvh;align-content:center;max-width:380px">
@@ -200,7 +200,7 @@ async function loadData(fresh){
   sec("ai",a.error?err(a.error):'<div class="big" style="font-size:30px">'+usd(a.total)+' <small>/ '+usd(a.credit)+' кредит</small></div><div class="bar"><i style="width:'+Math.max(1,a.total/a.credit*100).toFixed(1)+'%;background:var(--acc2)"></i></div>'+a.clients.map((c)=>row(esc(c.client)+' <span class="muted">'+c.requests+' отв.</span>',"$"+c.cost_usd.toFixed(4))).join("")+'<p class="muted mono" style="font-size:12px;margin-top:8px">'+esc(a.month)+'</p>');
   $("#foot").textContent="обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
 }
-$("#lo").onclick=async()=>{await fetch("/stats/logout",{method:"POST"});location.href="/"};
+$("#lo").onclick=async()=>{await fetch("/stats/logout",{method:"POST"});location.href="/plain/"};
 loadTasks().catch(()=>{});
 loadData(false).catch((e)=>{$("#goal").innerHTML+=err(e.message)});
 setInterval(()=>{if(!document.hidden)loadTasks().catch(()=>{})},60000);
